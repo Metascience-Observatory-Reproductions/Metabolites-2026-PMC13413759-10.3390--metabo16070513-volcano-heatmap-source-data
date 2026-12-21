@@ -1,0 +1,8 @@
+figure,group,file_values,reproduced_by_replay,inside_axes,below_axis,on_a_plotted_dot,on_a_dot_of_its_colour,on_a_dot_if_x_mirrored,tolerance,note
+Fig. 2,Up,186,186,186,0,58,58,79,"4 px = 0.024 log2 units, 0.015 -log10 p units",
+Fig. 2,Down,126,126,126,0,52,52,47,"4 px = 0.024 log2 units, 0.015 -log10 p units",
+Fig. 2,NS,535,535,39,496,13,13,10,"4 px = 0.024 log2 units, 0.015 -log10 p units",
+Fig. 2,plotted red dots (blobs),,,176,,47,,,4 px,blobs of touching dots count once; on_a_plotted_dot = blobs touched by a file point
+Fig. 2,plotted blue dots (blobs),,,169,,34,,,4 px,blobs of touching dots count once; on_a_plotted_dot = blobs touched by a file point
+Fig. 2,plotted purple dots (blobs),,,353,,16,,,4 px,blobs of touching dots count once; on_a_plotted_dot = blobs touched by a file point
+Fig. 3,published cells (20 metabolites x 20 samples),480 (20 metabolites x 24 samples),480,400,,13 of 20 printed metabolite names are in the file,"77 of 260 cell pairs (shared metabolites, samples 1-5) agree",,±0.25 z,group means: 18 of 52 agree within ±0.25; sign of group mean the same in 43 of 52
