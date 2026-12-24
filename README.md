@@ -2,7 +2,7 @@
 
 **Summary**
 
-- Every number in the source data for Figure 2 (the volcano plot: 847 log2 fold changes, 847 −log10 p-values and the 847 Up/Down/NS labels) and Figure 3 (the heat map: 480 z-scores) equals the output of one short NumPy program seeded with `np.random.seed(2026)`: 3,021 of 3,021 cells, to all 17 printed digits.
+- Every number in the source data for Figure 2 (the volcano plot: 847 log2 fold changes, 847 −log10 p-values and the 847 Up/Down/NS labels) and Figure 3 (the heat map: 480 z-scores) equals the output of one short NumPy program seeded with `np.random.seed(2026)`: 3,021 of 3,021 cells, exactly, to every printed digit (up to 17 significant digits).
 - The recipe: fold changes are `normal(0, 0.3)`, p-values `uniform(0.01, 0.95)`; 312 rows are picked at random and given `uniform(1, 3.2)` or `uniform(-3, -1)` fold changes and `uniform(0.000001, 0.049)` p-values. The heat map continues the same stream: group means plus `normal(0, 0.15)` noise, z-scored per row.
 - The paper presents the files as "processed source data supporting the findings" (Data Availability Statement). We found no statement that the values were simulated.
 - The published Figures 2 and 3 are not drawn from these files. Of the file's 847 volcano points, 496 lie below the plotted y-axis range. The 351 inside it land on a plotted dot no more often than the same points mirrored left-right (123 against 136). The heat-map file has 6 samples per group where Figure 3 shows 5, and 7 of its 20 metabolites are not in the figure.
@@ -137,7 +137,7 @@ for means in row_means:                              # one metabolite (row) at a
 - **Distributions.** NS fold changes are normal with mean 0 and SD 0.3. Up fold changes are uniform on [1, 3.2], Down ones uniform on [−3, −1]. p-values are uniform on [0.01, 0.95] for NS rows and on [0.000001, 0.049] for Up and Down rows. The file stores −log10 of the p-value. Heat-map rows are four group means plus normal noise with SD 0.15, then z-scored.
 - **Stream order.** 847 normals, 847 uniforms, a random choice of 312 rows, a random choice of 186 of those, then 186 + 126 fold changes, 186 + 126 p-values, then 20 × 24 heat-map normals. Each step starts where the previous one ended. Nothing is skipped.
 - **Labels.** `Regulation` is not computed from thresholds. It is the random row choice itself. Because the Up/Down values are drawn above |log2FC| = 1 and p = 0.049, the labels agree with the caption's thresholds.
-- **Heat map.** Z-scoring removes the level and scale of each row, so only the group means relative to the noise SD (0.15) are fixed by the data. The constants above are the round values that give the published 17-digit values exactly. Doubling all of them gives the same file.
+- **Heat map.** Z-scoring removes the level and scale of each row, so only the group means relative to the noise SD (0.15) are fixed by the data. The constants above are the round values that give the published values exactly, to every printed digit. Doubling all of them gives the same file.
 - The paper does not say that any of these values were simulated.
 
 To run and check this, see "How to reproduce".
