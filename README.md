@@ -291,6 +291,7 @@ cover the rest of the reproduction.
 | `compare.csv` | published, generated and diff for all 3,021 cells |
 | `checks.py` | consistency checks that need no generator |
 | `make_overlays.py` | draws the files on the published Figures 2 and 3; writes `overlays/` and `figure_comparison.csv` (needs the article PDF in `sources/`) |
+| `fetch_sources.py` | downloads the published PDF that the figure scripts read into `sources/` (public PMC Open Access copy, SHA-256 checked); the scripts call it themselves |
 | `figure_comparison.csv` | per-figure agreement counts |
 | `overlays/` | `figure_2_overlay.png`, `figure_3_overlay.png` |
 | `requirements.txt` | Python packages |
@@ -302,7 +303,7 @@ cover the rest of the reproduction.
 pip install -r requirements.txt
 python replay.py
 python checks.py
-python make_overlays.py   # needs sources/10.3390--metabo16070513.pdf (PMC13413759.1 PDF from the PMC Open Access bucket)
+python make_overlays.py   # first downloads what it reads into sources/ (fetch_sources.py)
 cd rngdetect_replay_kit && python replay.py
 ```
 
